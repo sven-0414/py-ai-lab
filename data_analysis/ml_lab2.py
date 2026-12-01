@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.model_selection import train_test_split
 
 DATA = Path(__file__).parent
@@ -80,3 +80,30 @@ predicted_price = reg.predict(new_apartment)
 print()
 print(f"Predicted price: {round(predicted_price[0])} kr.")
 print()
+
+# Exercise 6
+print(churn["churned"].value_counts())
+
+# Exercise 7
+Xc = churn.drop(columns=["customer_id", "churned"])
+yc = churn["churned"]
+
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    Xc, yc, test_size=0.2, random_state=42, stratify=yc
+)
+
+logreg = LogisticRegression(max_iter=1000)
+logreg.fit(Xc_train, yc_train)
+
+print(logreg.score(Xc_test, yc_test))
+
+# Exercise 8
+first_five = Xc_test.head(5)
+
+probabilities = logreg.predict_proba(first_five)
+predictions = logreg.predict(first_five)
+
+results = pd.DataFrame(probabilities, columns=["stay", "churn"])
+results["prediction"] = predictions
+
+print(results.round(3))
