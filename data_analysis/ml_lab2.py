@@ -47,3 +47,36 @@ reg = LinearRegression()
 reg.fit(X_train, y_train)
 
 print(reg.score(X_test, y_test))
+
+# Exercise 4
+coefficients = pd.Series(reg.coef_, index=X.columns)
+
+print(coefficients.round(0))
+
+print(apartments["balcony"].describe())
+
+# Exercise 5
+new_apartment = pd.DataFrame(
+    [
+        {
+            "area_m2": 65,
+            "rooms": 3,
+            "floor": 2,
+            "year_built": 1995,
+            "distance_center_km": 1.8,
+            "balcony": 1,
+            "monthly_fee_kr": 3500,
+            "district_Centrum": 0,
+            "district_Eriksberg": 0,
+            "district_Gottsunda": 0,
+            "district_Luthagen": 1,
+            "district_Sävja": 0,
+        }
+    ],
+    columns=X.columns,
+)
+
+predicted_price = reg.predict(new_apartment)
+print()
+print(f"Predicted price: {round(predicted_price[0])} kr.")
+print()
