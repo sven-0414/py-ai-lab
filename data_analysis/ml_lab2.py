@@ -1,10 +1,12 @@
 from pathlib import Path
 
 import pandas as pd
+from sklearn.cluster import KMeans
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier, export_text
-
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "data/apartments.csv")
@@ -123,3 +125,36 @@ print()
 print(export_text(tree, feature_names=list(Xc.columns)))
 # The tree asks first about days_since_last_order.
 # It makes sense: a customer who has not ordered for a long time is likely to leave.
+
+# Excersise 11
+cluster_features = churn[["orders_last_year", "avg_order_value"]]
+
+scaler = StandardScaler()
+scaled = scaler.fit_transform(cluster_features)
+
+kmeans = KMeans(n_clusters=3, n_init=10, random_state=42)
+churn["group"] = kmeans.fit_predict(scaled)
+
+print(churn["group"].value_counts())
+print(
+    churn.groupby("group")[["orders_last_year", "avg_order_value", "churned"]]
+    .mean()
+    .round(2)
+)
+
+# Excersise 12
+print()
+for k in [1, 5, 15]:
+    knn = KNeighborsClassifier(n_neighbors=k)
+    knn.fit(Xc_train, yc_train)
+    print("k =", k, ":", knn.score(Xc_test, yc_test))
+
+scaler_knn = StandardScaler()
+Xc_train_scaled = scaler_knn.fit_transform(Xc_train)
+Xc_test_scaled = scaler_knn.transform(Xc_test)
+
+print()
+for k in [1, 5, 15]:
+    knn = KNeighborsClassifier(n_neighbors=k)
+    knn.fit(Xc_train_scaled, yc_train)
+    print("scaled, k =", k, ":", knn.score(Xc_test_scaled, yc_test))
