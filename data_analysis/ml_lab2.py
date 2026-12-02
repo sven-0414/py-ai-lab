@@ -3,6 +3,8 @@ from pathlib import Path
 import pandas as pd
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, export_text
+
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "data/apartments.csv")
@@ -107,3 +109,17 @@ results = pd.DataFrame(probabilities, columns=["stay", "churn"])
 results["prediction"] = predictions
 
 print(results.round(3))
+
+# Excersise 9
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+tree.fit(Xc_train, yc_train)
+
+print()
+print("Logistic regression:", logreg.score(Xc_test, yc_test))
+print("Decision tree:", tree.score(Xc_test, yc_test))
+print()
+
+# Excersise 10
+print(export_text(tree, feature_names=list(Xc.columns)))
+# The tree asks first about days_since_last_order.
+# It makes sense: a customer who has not ordered for a long time is likely to leave.
