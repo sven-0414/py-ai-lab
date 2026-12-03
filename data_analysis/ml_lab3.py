@@ -3,8 +3,51 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.datasets import load_digits
+from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 
 DATA = Path(__file__).parent
 digits = load_digits()
-churn = pd.read_csv(DATA / "churn.csv")
+churn = pd.read_csv(DATA / "data/churn.csv")
+
+# Exercise 1
+print(digits.data.shape)
+print(digits.target[:10])
+print(churn.shape)
+
+# plt.imshow(digits.images[0], cmap="Greys")
+# plt.show()
+
+# Exercise 2
+X = digits.data
+y = digits.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+logreg = LogisticRegression(max_iter=5000)
+logreg.fit(X_train, y_train)
+
+print(logreg.score(X_test, y_test))
+
+# Exercise 3
+X_train_scaled = X_train / 16
+X_test_scaled = X_test / 16
+
+mlp = MLPClassifier(hidden_layer_sizes=(50,), max_iter=1000, random_state=42)
+mlp.fit(X_train_scaled, y_train)
+
+print(mlp.score(X_test_scaled, y_test))
+
+# ------- Trying to get a view on the data we've been working with -----
+first_image = X_test[0]
+
+print(first_image.reshape(8, 8))
+print("Real digit:", y_test[0])
+print("Network guess:", mlp.predict(X_test_scaled[:1])[0])
+print(mlp.predict_proba(X_test_scaled[:1]).round(3))
+
+plt.imshow(first_image.reshape(8, 8), cmap="Greys")
+plt.show()
+# ----------------------------------------------------------------------
