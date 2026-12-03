@@ -4,7 +4,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.datasets import load_digits
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix
 from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
 
 DATA = Path(__file__).parent
 digits = load_digits()
@@ -41,13 +43,29 @@ mlp.fit(X_train_scaled, y_train)
 print(mlp.score(X_test_scaled, y_test))
 
 # ------- Trying to get a view on the data we've been working with -----
-first_image = X_test[0]
+# first_image = X_test[0]
 
-print(first_image.reshape(8, 8))
-print("Real digit:", y_test[0])
-print("Network guess:", mlp.predict(X_test_scaled[:1])[0])
-print(mlp.predict_proba(X_test_scaled[:1]).round(3))
+# print(first_image.reshape(8, 8))
+# print("Real digit:", y_test[0])
+# print("Network guess:", mlp.predict(X_test_scaled[:1])[0])
+# print(mlp.predict_proba(X_test_scaled[:1]).round(3))
 
-plt.imshow(first_image.reshape(8, 8), cmap="Greys")
-plt.show()
 # ----------------------------------------------------------------------
+# Exercise 4
+predictions = mlp.predict(X_test_scaled)
+
+cm = confusion_matrix(y_test, predictions)
+cm_table = pd.DataFrame(cm)
+cm_table.index.name = "real"
+cm_table.columns.name = "guess"
+
+print(cm_table)
+
+# The network mixes up 1 and 8 the most
+# Slso guessed 4 for one 0, and 8 for one 6 one time each
+
+# Exercise 5
+for sizes in [(5,), (20,), (100,), (100, 50)]:
+    net = MLPClassifier(hidden_layer_sizes=sizes, max_iter=1000, random_state=42)
+    net.fit(X_train_scaled, y_train)
+    print(sizes, net.score(X_test_scaled, y_test))
