@@ -2,11 +2,14 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
+from sklearn.compose import TransformedTargetRegressor
 from sklearn.datasets import load_digits
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import confusion_matrix
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.metrics import confusion_matrix, recall_score
 from sklearn.model_selection import train_test_split
-from sklearn.neural_network import MLPClassifier
+from sklearn.neural_network import MLPClassifier, MLPRegressor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 DATA = Path(__file__).parent
 digits = load_digits()
@@ -93,3 +96,95 @@ print("Network guess:", predictions[first_wrong])
 plt.imshow(X_test[first_wrong].reshape(8, 8), cmap="Greys")
 plt.show()
 # Would you have guessed right? Maybe not.
+
+# Exercise 8
+
+Xc = churn.drop(columns=["customer_id", "churned"])
+yc = churn["churned"]
+
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    Xc, yc, test_size=0.2, random_state=42, stratify=yc
+)
+
+plain = MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42)
+plain.fit(Xc_train, yc_train)
+plain_predictions = plain.predict(Xc_test)
+
+scaled = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42),
+)
+scaled.fit(Xc_train, yc_train)
+scaled_predictions = scaled.predict(Xc_test)
+
+print(
+    "No scaling: accuracy",
+    round(plain.score(Xc_test, yc_test), 3),
+    "recall",
+    round(recall_score(yc_test, plain_predictions), 3),
+)
+print(
+    "Scaling:    accuracy",
+    round(scaled.score(Xc_test, yc_test), 3),
+    "recall",
+    round(recall_score(yc_test, scaled_predictions), 3),
+)
+# Accuracy stays the same, recall doubles.
+
+# Exercise 9
+
+logreg_plain = LogisticRegression(max_iter=1000)
+logreg_plain.fit(Xc_train, yc_train)
+
+logreg_scaled = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+logreg_scaled.fit(Xc_train, yc_train)
+
+print()
+print(
+    "Logistic regression, no scaling: accuracy",
+    round(logreg_plain.score(Xc_test, yc_test), 3),
+    "recall",
+    round(recall_score(yc_test, logreg_plain.predict(Xc_test)), 3),
+)
+print(
+    "Logistic regression, scaling:    accuracy",
+    round(logreg_scaled.score(Xc_test, yc_test), 3),
+    "recall",
+    round(recall_score(yc_test, logreg_scaled.predict(Xc_test)), 3),
+)
+
+# The result seems to be the same, differeces so small it could be random.
+# Logistic regression is preferable since it's a simpler model and the dataset is small and not very complex.
+
+# Exercise 10
+apartments = pd.read_csv(DATA / "data/apartments.csv")
+
+ya = apartments["price_kr"]
+Xa = pd.get_dummies(apartments.drop(columns=["price_kr"]), dtype=int)
+
+Xa_train, Xa_test, ya_train, ya_test = train_test_split(
+    Xa, ya, test_size=0.2, random_state=42
+)
+
+linear = LinearRegression()
+linear.fit(Xa_train, ya_train)
+
+mlp_reg = make_pipeline(
+    StandardScaler(),
+    MLPRegressor(hidden_layer_sizes=(50, 50), max_iter=5000, random_state=42),
+)
+mlp_reg.fit(Xa_train, ya_train)
+
+mlp_reg_y = TransformedTargetRegressor(
+    regressor=make_pipeline(
+        StandardScaler(),
+        MLPRegressor(hidden_layer_sizes=(50, 50), max_iter=5000, random_state=42),
+    ),
+    transformer=StandardScaler(),
+)
+mlp_reg_y.fit(Xa_train, ya_train)
+
+print()
+print("LinearRegression:", round(linear.score(Xa_test, ya_test), 3))
+print("MLPRegressor:", round(mlp_reg.score(Xa_test, ya_test), 3))
+print("MLPRegressor, y scaled:", round(mlp_reg_y.score(Xa_test, ya_test), 3))
