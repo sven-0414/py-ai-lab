@@ -69,3 +69,27 @@ for sizes in [(5,), (20,), (100,), (100, 50)]:
     net = MLPClassifier(hidden_layer_sizes=sizes, max_iter=1000, random_state=42)
     net.fit(X_train_scaled, y_train)
     print(sizes, net.score(X_test_scaled, y_test))
+
+# Exercise 6
+
+print(mlp.n_iter_)
+plt.plot(mlp.loss_curve_)
+plt.xlabel("epoch")
+plt.ylabel("loss")
+plt.show()
+
+# The loss decreases fast at the start and then flattens out.
+# The network trained for 353 epochs.
+
+# Exercise 7
+predictions = mlp.predict(X_test_scaled)
+
+wrong_indices = (predictions != y_test).nonzero()[0]
+first_wrong = wrong_indices[0]
+
+print("Real digit:", y_test[first_wrong])
+print("Network guess:", predictions[first_wrong])
+
+plt.imshow(X_test[first_wrong].reshape(8, 8), cmap="Greys")
+plt.show()
+# Would you have guessed right? Maybe not.
