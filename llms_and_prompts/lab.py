@@ -1,4 +1,4 @@
-from pydoc import text
+import time
 
 import ollama
 
@@ -72,3 +72,48 @@ print(ask("What is the newest version of Python?"))
 print()
 print(ask("What happened yesterday?"))
 # I don't have have access to real-time information or a physical presence
+
+# Exercise 8
+print()
+print(ask("How many times does the letter r appear in the word strawberry?"))
+print()
+# Twice, LOL.
+
+# Exercise 9
+# An LLM works by processing input text as a sequence of tokens (words, part of words, or
+# characters) through a transformer architecture that uses self-attention mechanisms to
+# understand context and relationships between tokens.
+
+# During training, the model learns to predict the next token in a sequence by being fed
+# text data, where it essentially learns patterns in language structure and semantics.
+# The model's output for any given input is determined by calculating probabilities for
+# each possible next token, with the actual token selected based on these probability
+# distributions.
+
+# The temperature parameter controls how "sharp" or "soft" these probability
+# distributions are - a low temperature makes the model more confident and deterministic
+#  in choosing the highest-probability token, while a high temperature introduces more
+# randomness and creativity. The training process involves optimizing millions of
+# parameters to minimize prediction errors across the entire dataset, allowing the model
+#  to generate coherent text that aligns with the statistical patterns it learned during
+# training.
+
+# Exercise 10
+
+QUESTIONS = [
+    "Explain what a large language model is in two sentences.",
+    "How many times does the letter r appear in the word strawberry?",
+    "What is 17 times 23?",
+]
+
+for model in [MODEL, "llama3.2:1b"]:
+    print("Model:", model)
+    for question in QUESTIONS:
+        start = time.perf_counter()
+        r = ollama.chat(model=model, messages=[{"role": "user", "content": question}])
+        seconds = time.perf_counter() - start
+
+        print("Q:", question)
+        print("A:", r.message.content)
+        print(f"Time: {seconds:.2f} s, tokens per second: {r.eval_count / seconds:.1f}")
+        print()
