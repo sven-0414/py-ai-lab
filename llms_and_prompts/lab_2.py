@@ -1,8 +1,11 @@
+import re
+from datetime import date
 from pathlib import Path
 
 import ollama
 
-MODEL = "llama3.2"
+# MODEL = "llama3.2"
+MODEL = "qwen2.5:14b"
 DATA = Path(__file__).parent  # the folder this .py file is in
 
 
@@ -149,7 +152,6 @@ question = "A member rents 2 e-bikes for 4 days. What is the total price?"
 # -------------------------------------------------------------------------
 # Extra Tessting
 # import json
-# import re
 
 # question = "A member rents 2 e-bikes for 4 days. What is the total price?"
 
@@ -188,16 +190,121 @@ question = "A member rents 2 e-bikes for 4 days. What is the total price?"
 # print("Total price:", round(total, 2))
 
 # Exercise 7
-topic = "Explain how e-bike batteries work."
+# topic = "Explain how e-bike batteries work."
 
-print("Negative instruction:")
-print(ask(topic + " Don't use technical words."))
+# print("Negative instruction:")
+# print(ask(topic + " Don't use technical words."))
 
-print()
-print("Positive instruction:")
-print(
-    ask(
-        topic + " Use words a 12-year-old understands, "
-        "and compare the battery to something from everyday life."
-    )
-)
+# print()
+# print("Positive instruction:")
+# print(
+#     ask(
+#         topic + " Use words a 12-year-old understands, "
+#         "and compare the battery to something from everyday life."
+#     )
+# )
+
+# Exercise 8
+
+# PROMPTS = [
+#     # Version 1: a simple request
+#     "Write a product text about the cargo bike.",
+#     # Version 2:
+#     "Write a product text about the cargo bike. "
+#     "It costs 45 euro per day and fits two children.",
+#     # Version 3: exact length
+#     "Write a product text about the cargo bike in exactly 3 sentences. "
+#     "Mention that it costs 45 euro per day and that it fits two children.",
+#     # Version 4: role and audience
+#     "You write for Brightline Bikes, a bike rental shop. "
+#     "Write a product text about the cargo bike for families. "
+#     "Use exactly 3 sentences. Mention that it costs 45 euro per day "
+#     "and that it fits two children. "
+#     "Answer with only the text, no heading and no introduction.",
+# ]
+
+
+# def check(text):
+#     """Check the three requirements and return the result."""
+#     sentences = [s for s in re.split(r"[.!?]+", text) if s.strip()]
+#     return {
+#         "3 sentences": len(sentences) == 3,
+#         "price": "45" in text,
+#         "two children": "two children" in text.lower(),
+#     }
+
+
+# for number, prompt in enumerate(PROMPTS, start=1):
+#     answer = ask(prompt)
+#     print(f"Version {number}:")
+#     print(answer)
+#     print(check(answer))
+#     print()
+
+# Exercise 9
+# bad_prompt = "help me with an email to a customer"
+
+# policy_file = DATA / "data" / "booking_and_cancellation.txt"
+# policy = policy_file.read_text(encoding="utf-8")
+
+# message = (
+#     "I want to complain. I was charged 50 euro for cancelling, "
+#     "but I cancelled two days before! This is not OK. Peter Novak"
+# )
+
+# system_prompt = """You are a friendly support agent for Brightline Bikes, a bike rental shop.
+# Write a reply to the customer's message.
+# Use only the policy text. If the answer is not there, say that you will ask a colleague.
+# Compare the facts of this customer's case with the policy before you answer.
+# Never promise a refund. Say that a colleague will check the booking.
+# Be friendly and calm, even if the customer is angry. Start with a short apology.
+# Format: a subject line, then a plain text email with at most 5 sentences, ending with "Kind regards, Brightline Bikes Support".
+
+# Example answers:
+
+# Subject: Changing your booking
+# Hi Anna, thank you for your message. You can change the date of a booking for free once, up to 24 hours before the start. Kind regards, Brightline Bikes Support
+
+# Subject: Group booking
+# Hi Tom, thank you for your message. Group bookings for 10 or more bikes must be made at least 7 days ahead. Kind regards, Brightline Bikes Support"""
+
+# user_prompt = f'''Policy:
+# """
+# {policy}
+# """
+
+# Facts about this case:
+# The customer cancelled 48 hours before the start of the rental.
+
+# Customer message:
+# """
+# {message}
+# """
+
+# Write a reply to the customer.'''
+
+# print(ask(bad_prompt))
+# print()
+# print(ask(user_prompt, system=system_prompt))
+
+# I can't get llama3.2 to give me the correct answer, only when I change to qwen2.5:14b the answer is correct.
+
+# Exercise 10
+system_prompt = """You are a friendly booking assistant for Brightline Bikes, a bike rental shop.
+To make a booking you need three things from the customer:
+1. The bike type: city bike, e-bike, cargo bike or kids bike.
+2. The number of days.
+3. The start day. This can be a weekday or a date, for example "Friday", "from Tuesday" or "24 December".
+Read the customer's message carefully. Only ask about things that are really missing.
+If one or more of the three things is missing, do not guess. Ask one short question about what is missing.
+If you have all three, confirm the booking in one sentence and do not ask any question."""
+
+messages = [
+    "I want to rent a bike.",
+    "I want to rent a city bike for 2 days from Monday.",
+]
+
+for message in messages:
+    print("Customer:", message)
+    print("Assistant:", ask(message, system=system_prompt, temperature=0))
+    print()
