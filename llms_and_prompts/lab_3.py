@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Literal
 
 import ollama
+import pydantic
 from pydantic import BaseModel, Field
 
 MODEL = "llama3.2"
@@ -92,7 +93,7 @@ urgency: 1 is not urgent at all, 5 is very urgent.
   Use 4 or 5 when the customer is stuck, stranded or without a bike right now.
 
 customer_name: the name in the message, or null if there is none.
-summary: one short sentence. Only write facts from the message."""
+  summary: one short sentence. Only write facts from the message."""
 
 
 def make_ticket(message):
@@ -111,12 +112,104 @@ def make_ticket(message):
 
 tickets = [make_ticket(message) for message in messages]
 
-for number, ticket in enumerate(tickets, start=1):
-    print(
-        number,
-        ticket.category,
-        ticket.urgency,
-        ticket.customer_name,
-        "|",
-        ticket.summary,
-    )
+# for number, ticket in enumerate(tickets, start=1):
+#     print(
+#         number,
+#         ticket.category,
+#         ticket.urgency,
+#         ticket.customer_name,
+#         "|",
+#         ticket.summary,
+#     )
+
+
+# Exercise 4
+def make_ticket_safe(message, tries=2):
+    """Make a ticket. Try once more if the answer breaks the schema."""
+    for attempt in range(tries):
+        response = ollama.chat(
+            model=MODEL,
+            messages=[
+                {"role": "system", "content": TICKET_SYSTEM},
+                {"role": "user", "content": message},
+            ],
+            format=Ticket.model_json_schema(),
+            options={"temperature": 0 if attempt == 0 else 0.8},
+        )
+        try:
+            return Ticket.model_validate_json(response.message.content)
+        except pydantic.ValidationError as error:
+            print("Attempt", attempt + 1, "failed:", error.error_count(), "error(s)")
+    return None
+
+
+# for number, message in enumerate(messages, start=1):
+#     ticket = make_ticket_safe(message)
+#     if ticket is None:
+#         print(number, "no valid ticket")
+#     else:
+#         print(number, ticket.category, ticket.urgency, ticket.customer_name)
+
+# Exercise 5
+REPLY_SYSTEM = """You are a customer service agent for Brightline Bikes, a bike rental shop.
+Write a short reply to the customer, three to five sentences.
+Use only facts from the policy between the ### markers.
+Tell the customer what to do and what it costs.
+If the policy does not answer something, say that a colleague will get back to them."""
+
+
+def write_reply(ticket, policy):
+    """Step 2: write a reply from the ticket and the policy text."""
+    prompt = f"""Ticket:
+category: {ticket.category}
+urgency: {ticket.urgency}
+customer: {ticket.customer_name}
+summary: {ticket.summary}
+
+Policy:
+###
+{policy}
+###
+
+Write the reply to {ticket.customer_name}."""
+    return ask(prompt, system=REPLY_SYSTEM, temperature=0)
+
+
+kevin = messages[5]
+policy = (DATA / "data" / "damage_and_theft.txt").read_text(encoding="utf-8")
+
+kevin_ticket = make_ticket_safe(kevin)
+kevin_reply = write_reply(kevin_ticket, policy)
+
+# print("TICKET:", kevin_ticket)
+# print()
+# print("REPLY:")
+# print(kevin_reply)
+
+# Exercise 6
+CHECK_SYSTEM = """You check a customer reply against a policy.
+List every sentence in the reply that the policy does not support.
+A sentence is not supported if it states a fact, a number or a condition
+that the policy does not say, or if it mixes up two different cases.
+Answer "OK" and nothing else if every sentence is supported.
+Otherwise write one sentence per line, with a short reason."""
+
+
+def self_check(reply, policy):
+    """Ask the model to compare the reply with the policy."""
+    prompt = f"""Policy:
+###
+{policy}
+###
+
+Reply:
+###
+{reply}
+###
+
+List the unsupported sentences."""
+    return ask(prompt, system=CHECK_SYSTEM, temperature=0)
+
+
+print(self_check(kevin_reply, policy))
+
