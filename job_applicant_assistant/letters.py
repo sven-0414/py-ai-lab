@@ -1,25 +1,36 @@
 """Write a cover letter for the top ad of each CV."""
 
 import ollama
-from pydantic import BaseModel, ValidationError
-
 from assistant import ADS_DIR, MODEL
 from cv_profile import CVS_DIR, extract_profile
 from matching import SkillMatch, read_jobs
+from pydantic import BaseModel, ValidationError
 from ranking import rank
 
 PROMPT_VERSION = 2
 TEMPERATURE = 0
 LETTERS_DIR = ADS_DIR.parent.parent / "letters"
 
-LETTER_PROMPT = """Write a cover letter for the job ad.
+LETTER_PROMPT = """Role: You help job seekers write cover letters.
 
-Rules:
+Task: Write a cover letter for the job ad.
+
+Context: You get the job ad, the CV and the matched skills. The job seeker
+must be able to defend every sentence in an interview.
+
+Format: A greeting, two or three short paragraphs and a sign-off with the
+name from the CV. At most 200 words.
+
+Example:
+CV lines: "Used Tool A in a course project." and "Office manager, Company B."
+Wrong: "As office manager at Company B I learned Tool A."
+Right: "I used Tool A in a course project. I also worked as office manager
+at Company B."
+
+Constraints:
 - Use only facts from the CV. Never invent experience, education or numbers.
-- Do not combine facts. Only say that a skill was used in a job, project or
-  education if the CV says so.
-- Mention two or three of the matched skills and where they come from in the CV.
-- At most 200 words.
+- Do not say where a skill was learned or used unless one CV line says it.
+- Mention two or three of the matched skills, not more.
 - Friendly and professional."""
 
 
