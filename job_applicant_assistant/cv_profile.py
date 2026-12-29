@@ -3,9 +3,8 @@
 from typing import Literal
 
 import ollama
-from pydantic import BaseModel, ValidationError
-
 from assistant import DATA_DIR, MODEL
+from pydantic import BaseModel, ValidationError
 
 CVS_DIR = DATA_DIR / "cvs"
 
