@@ -1,0 +1,10 @@
+Querida Orbit Games,
+
+Me llamo Sam Rivera y recientemente terminé un programa de un año en desarrollo de IT y AI. Tengo experiencia en Python, SQL y Git, que son habilidades que necesitan para el puesto de Desarrollador Python Junior.
+
+Durante mi programa, trabajé en varios proyectos. Creé un sistema de reservas con Flask y una base de datos SQL. También hice un modelo predictivo con scikit-learn y un chatbot local con manejo de errores.
+
+Estoy emocionado de unirme a su equipo y contribuir con mis habilidades. Mi inglés es fluido, y mi español es básico.
+
+Atentamente,
+Sam Rivera
