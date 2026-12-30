@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am excited to apply for the Tech Ninja position at Solace Care. With a background in store management and a recent transition into data analysis, I am eager to bring my skills and enthusiasm to your growing team. My experience includes using Excel for advanced data analysis, such as creating pivot tables and formulas, and I have also worked with SQL and Power BI to develop a sales dashboard that was used by the regional manager. Additionally, I have a solid foundation in Python, particularly with pandas, which I utilized in a course project analyzing two years of sales data.
+
+I am passionate about leveraging technology to solve problems and am excited about the opportunity to contribute to Solace Care's dynamic environment.
+
+Thank you for considering my application.
+
+Best regards,  
+Jordan Lee

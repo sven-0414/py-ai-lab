@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am writing to express my interest in the AI Chatbot Developer position at Atlas Learning. With a background in IT and AI development, I have gained proficiency in Python and related technologies, which align with the requirements of this role. My recent project involved developing a local chatbot using a language model through Ollama, which included implementing chat history and error handling features. This experience has equipped me with the skills necessary to build and test chatbot functionalities effectively.
+
+Prior to my training program, I worked as a warehouse team leader at FastFreight, where I honed my problem-solving and leadership skills under time pressure. These skills, combined with my technical expertise, make me a strong candidate for this position.
+
+I am excited about the opportunity to contribute to Atlas Learning's innovative chatbot project and help enhance the student experience.
+
+Sincerely,  
+Sam Rivera

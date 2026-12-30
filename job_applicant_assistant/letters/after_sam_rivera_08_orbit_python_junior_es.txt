@@ -1,0 +1,8 @@
+Estimado equipo de Orbit Games,
+
+Me llamo Sam Rivera y recientemente terminé un programa de formación en desarrollo de IT y AI. Durante este tiempo, trabajé en varios proyectos que me permitieron desarrollar habilidades en Python, SQL y Git. Por ejemplo, creé un sistema de reservas en Flask con una base de datos SQL y lo desplegué en Heroku. También desarrollé un modelo predictivo en scikit-learn para predecir la rotación de clientes en una webshop. Anteriormente, trabajé como líder de equipo en un almacén, donde aprendí a planificar y gestionar tareas bajo presión de tiempo.
+
+Mi español es básico, pero hablo inglés fluidamente. Estoy entusiasmado por la oportunidad de unirme a su equipo y contribuir en el desarrollo de herramientas internas.
+
+Atentamente,
+Sam Rivera

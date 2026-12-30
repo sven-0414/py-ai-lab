@@ -1,0 +1,8 @@
+Dear Solace Care Team,
+
+I am excited to apply for the Tech Ninja position at Solace Care. With a recent one-year training program in IT and AI development, I have honed my skills in Python, SQL, Git, and Flask, which align well with the requirements of your role. My project experience includes developing a booking system using Flask and a SQL database, as well as creating a churn model with scikit-learn to predict customer behavior. Additionally, my background in logistics has equipped me with strong problem-solving skills and the ability to manage tasks under time pressure.
+
+I am eager to bring my technical expertise and diverse experience to your team and contribute to Solace Care's growth.
+
+Best regards,  
+Sam Rivera

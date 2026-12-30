@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am writing to express my interest in the Junior Python Developer position at Orbit Games. With a background in retail management and recent training in data analysis, I am eager to apply my skills in Python, SQL, and Git to contribute to your team.
+
+In my most recent role as a store manager, I regularly analyzed sales data to optimize staff schedules and inventory orders. This experience has honed my analytical skills and my ability to work with data effectively. I have also completed a six-month data analysis course, where I gained proficiency in Python and SQL, including the use of pandas for data manipulation. Additionally, I have experience working with Git through a course project, which involved collaborating with a team to manage code versions.
+
+I am fluent in English and am excited about the opportunity to work in a hybrid environment at Orbit Games.
+
+Sincerely,  
+Jordan Lee

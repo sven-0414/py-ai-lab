@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+I am writing to express my interest in the AI Chatbot Developer position at Atlas Learning. With a background in IT and AI development, I am excited about the opportunity to contribute to your innovative chatbot project.
+
+During my one-year training program, I developed a local chatbot that integrated with a language model through Ollama, incorporating features such as chat history and error handling. This project provided me with hands-on experience in building and testing chatbots, which aligns well with the requirements for this role. Additionally, my proficiency in Python and experience with REST APIs will enable me to effectively connect the chatbot to large language models through APIs.
+
+I am eager to bring my technical skills and practical experience to Atlas Learning to support the development of a chatbot that enhances the student experience.
+
+Thank you for considering my application. I look forward to the opportunity to discuss how I can contribute to your team.
+
+Best regards,  
+Sam Rivera

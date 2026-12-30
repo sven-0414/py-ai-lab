@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am writing to express my interest in the AI Chatbot Developer position at Atlas Learning. With a background in data analysis and management, I have developed a solid foundation in Python and data manipulation using pandas through both my course projects and professional experience. For instance, I completed a course project analyzing two years of sales data using SQL and pandas, which honed my skills in data analysis and Python.
+
+In my role as a store manager, I regularly used sales data to plan staff schedules and orders, demonstrating my ability to work with large datasets and develop efficient solutions. I am eager to apply my Python skills to contribute to the development of Atlas Learning's chatbot, helping students with their course inquiries.
+
+Thank you for considering my application. I look forward to the opportunity to discuss how my skills and experience align with the needs of Atlas Learning.
+
+Best regards,  
+Jordan Lee

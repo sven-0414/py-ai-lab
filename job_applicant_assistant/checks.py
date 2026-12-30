@@ -110,12 +110,30 @@ def find_problems(letter: str, cv_text: str, ad_text: str) -> list[str]:
     return problems + code_check(letter, cv_text, ad_text, sorted(set(companies)))
 
 
+def claimed_missing(letter: str, missing: list[str]) -> list[str]:
+    """Find skills the CV does not show but the letter names."""
+    return [f"names a missing skill: {s}" for s in missing if in_text(s, letter)]
+
+
 def checked_letter(
     ad_text: str, cv_text: str, results: list[SkillMatch], rule: str
 ) -> tuple[str, str, str]:
     """Return (letter, status, reason). A bad letter gets one new try."""
+    if not results:
+        return "", "needs a human", "the ad names no requirements"
+
+    missing = [result.skill for result in results if not result.met]
+    if missing:
+        rule = (
+            f"{rule}\n\nThe CV does not show these skills. Never say the job "
+            f"seeker has them: {', '.join(missing)}."
+        )
+
+    def problems_in(text: str) -> list[str]:
+        return find_problems(text, cv_text, ad_text) + claimed_missing(text, missing)
+
     letter = write_letter(ad_text, cv_text, results, rule)
-    first = find_problems(letter, cv_text, ad_text)
+    first = problems_in(letter)
     if not first:
         return letter, "OK", ""
 
@@ -126,7 +144,7 @@ def checked_letter(
         f"{feedback}"
     )
     letter = write_letter(ad_text, cv_text, results, new_rule)
-    second = find_problems(letter, cv_text, ad_text)
+    second = problems_in(letter)
     if not second:
         return letter, "fixed after retry", "; ".join(first)
     return letter, "needs a human", "; ".join(second)
