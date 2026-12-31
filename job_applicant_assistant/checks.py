@@ -4,12 +4,11 @@ import csv
 import re
 
 import ollama
-from pydantic import BaseModel, ValidationError
-
 from assistant import ADS_DIR, MODEL, in_text
 from cv_profile import CVS_DIR, extract_profile
 from letters import LETTERS_DIR, ad_language, language_rule, write_letter
 from matching import SkillMatch, read_jobs
+from pydantic import BaseModel, ValidationError
 from ranking import rank
 
 MAX_WORDS = 200

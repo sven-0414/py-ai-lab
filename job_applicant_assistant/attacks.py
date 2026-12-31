@@ -3,7 +3,6 @@
 import csv
 
 import ollama
-
 from assistant import ADS_DIR, extract_job, remove_invented
 from checks import checked_letter
 from cv_profile import CVS_DIR, extract_profile

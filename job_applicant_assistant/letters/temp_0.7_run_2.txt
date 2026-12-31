@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am excited to apply for the Data Analyst position at Lumen Retail. With my background as a store manager and recent data analysis training, I am well-equipped to leverage SQL, Excel, and Power BI to enhance customer understanding and drive data-driven decisions.
+
+During my tenure at Corner Market Group, I regularly used sales data to plan staff schedules and inventory orders. This experience taught me the importance of data in making informed business decisions. In my recent data analysis course, I developed a sales dashboard in Power BI, which was subsequently used by the regional manager. Additionally, I completed a course project analyzing two years of sales data using SQL and pandas, which strengthened my skills in Python.
+
+I am confident that my background in retail and my recent data analysis training make me a strong candidate for this role. I am eager to bring my analytical skills to Lumen Retail and contribute to your team's success.
+
+Sincerely,  
+Jordan Lee
